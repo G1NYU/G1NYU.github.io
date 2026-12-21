@@ -1,0 +1,8 @@
+@import "tailwindcss/theme.css" theme(inline);
+@custom-variant dark (&:where(:root[data-theme="dark"] *));
+@source "./portfolio.jsx";
+@source "./node_modules/.liquid-glass/src/components/liquid-glass/glass-{button,layer,lens,tabs}.tsx";
+
+:where([data-glass-root]) {
+  @tailwind utilities source(none);
+}

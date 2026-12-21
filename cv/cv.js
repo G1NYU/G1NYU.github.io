@@ -10,7 +10,7 @@ const description = document.querySelector('meta[name=description]')
 const french = { title: document.title, description: description.content }
 const english = {
   title: 'William Gaugirard | Portfolio and CV',
-  description: 'Explore brand identities, posters and digital work by William Gaugirard, a graphic designer based in Liège. Read his CV and get in touch about your project.'
+  description: 'Explore TSUGI, brand identities and posters by William Gaugirard, a graphic designer based in Liège. Read his CV and get in touch about your project.'
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const designer = () => root.dataset.view === 'designer'
@@ -45,7 +45,8 @@ for (const button of mast.querySelectorAll('[aria-controls]')) {
     const tool = [...panel.querySelectorAll('.mobile-tools button')].find(item => item.offsetWidth)
     const item = tool || panel.querySelector('[aria-current], [aria-pressed=true]') || panel.querySelector('a')
     item.focus({ preventScroll: true })
-    panel.scrollTop = 0
+    const scrollArea = panel.querySelector('.optic-copy') || panel
+    scrollArea.scrollTop = 0
     if (item.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom) {
       item.scrollIntoView({ block: 'nearest' })
     }
@@ -187,8 +188,29 @@ for (const button of mast.querySelectorAll('[aria-pressed]')) {
   })
 }
 
-document.getElementById('theme').addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+// Circular reveal adapted from Magic UI's Animated Theme Toggler (MIT).
+let themeTransition
+document.getElementById('theme').addEventListener('click', async event => {
+  const apply = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark' }
+  if (reduced.matches || !document.startViewTransition) return apply()
+  themeTransition?.skipTransition()
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+  const x = (left + width / 2) / innerWidth * 100
+  const y = (top + height / 2) / innerHeight * 100
+  root.style.setProperty('--theme-origin', x + '% ' + y + '%')
+  const transition = document.startViewTransition(apply)
+  themeTransition = transition
+  try {
+    await transition.ready
+    await transition.finished
+  } catch (error) {
+    if (error.name !== 'AbortError') throw error
+  } finally {
+    if (themeTransition === transition) {
+      root.style.removeProperty('--theme-origin')
+      themeTransition = undefined
+    }
+  }
 })
 for (const button of mast.querySelectorAll('.print')) {
   button.addEventListener('click', () => {
@@ -199,6 +221,7 @@ for (const button of mast.querySelectorAll('.print')) {
 window.addEventListener('beforeprint', () => {
   if (printPosition !== undefined) return
   printPosition = scrollY
+  themeTransition?.skipTransition()
   closePanel()
   stopMotion()
   if (designer()) linearLayout(true)
@@ -239,7 +262,7 @@ function enter(element, transform, duration, delay = 0, opacity = .65) {
 function compose() {
   if (scrollY || location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return
   const painted = performance.getEntriesByType('paint').length > 0
-  intro.querySelectorAll('h1, .intro-text').forEach((element, index) => {
+  intro.querySelectorAll('h1, .intro-text, .intro-actions').forEach((element, index) => {
     enter(element, 'translateY(24px)', 700, index * 80, painted ? 1 : .35)
   })
 }
@@ -356,6 +379,9 @@ updateNavigation()
 compose()
 const stopMotion = installReferenceReveals()
 reduced.addEventListener('change', () => {
-  if (reduced.matches) stopMotion()
+  if (reduced.matches) {
+    themeTransition?.skipTransition()
+    stopMotion()
+  }
 })
 window.addEventListener('pagehide', stopMotion)

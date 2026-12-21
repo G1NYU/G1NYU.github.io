@@ -4,25 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>William Gaugirard | Portfolio et CV</title>
-  <meta name="description" content="Découvrez les identités visuelles, affiches et créations graphiques de William Gaugirard, graphiste à Liège. Consultez son parcours et contactez-le pour votre projet.">
+  <link rel="icon" href="assets/images/wg.png" type="image/png" sizes="96x96">
+  <meta name="description" content="Découvrez TSUGI, les identités visuelles et les affiches de William Gaugirard, graphiste à Liège. Consultez son parcours et contactez-le pour votre projet.">
   <link rel="preload" href="assets/fonts/onest/onest-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/images/portfolio/portfolio_signed_cover.png" as="image">
+  <link rel="stylesheet" href="assets/ui/controls.css">
   <link rel="stylesheet" href="cv.css">
+  <link rel="stylesheet" href="tsugi.css" media="screen">
   <script defer src="cv.js"></script>
+  <script defer src="assets/ui/controls.js"></script>
 </head>
 <body>
   <a href="#introduction" class="skip button secondary"><span class="fr">Aller au contenu</span><span class="en">Skip to content</span></a>
   <nav class="mast" aria-label="Navigation">
     <div class="toolbar">
-      <a class="wordmark" href="#introduction" aria-label="WG · William Gaugirard">WG</a>
-      <button type="button" id="menu" aria-controls="contents" aria-expanded="false">Menu<i class="icon icon-plus indicator" aria-hidden="true"></i></button>
+      <a class="wordmark" href="#introduction" aria-label="WG · William Gaugirard" data-optic="clear">WG</a>
+      <button type="button" id="menu" aria-controls="contents" aria-expanded="false" data-optic="clear">Menu<i class="icon icon-plus indicator" aria-hidden="true"></i></button>
       <div class="utilities">
-        <button type="button" aria-controls="settings" aria-expanded="false"><i class="icon icon-sliders" aria-hidden="true"></i><span class="fr">Affichage</span><span class="en">Display</span></button>
-        <button type="button" class="print" id="print"><i class="icon icon-printer" aria-hidden="true"></i><span class="fr">Imprimer / PDF</span><span class="en">Print / PDF</span></button>
-        <a href="mailto:willgaugirard@gmail.com" class="button primary"><span class="fr">Me contacter</span><span class="en">Get in touch</span><i class="icon icon-arrow-up-right out" aria-hidden="true"></i></a>
+        <div class="utility-pair" data-optic="clear">
+          <button type="button" aria-controls="settings" aria-expanded="false"><i class="icon icon-sliders" aria-hidden="true"></i><span class="fr">Affichage</span><span class="en">Display</span></button>
+          <button type="button" class="print" id="print"><i class="icon icon-printer" aria-hidden="true"></i><span class="fr">Imprimer / PDF</span><span class="en">Print / PDF</span></button>
+        </div>
+        <a href="mailto:willgaugirard@gmail.com" class="button primary" data-optic="tinted"><span class="fr">Me contacter</span><span class="en">Get in touch</span><i class="icon icon-arrow-up-right out" aria-hidden="true"></i></a>
       </div>
     </div>
-    <div id="contents" class="panel" role="group" aria-label="Menu" hidden>
+    <div id="contents" class="panel" role="group" aria-label="Menu" data-optic="clear" hidden>
       <div class="mobile-tools">
         <button type="button" aria-controls="settings" aria-expanded="false"><i class="icon icon-sliders" aria-hidden="true"></i><span class="fr">Affichage</span><span class="en">Display</span></button>
         <button type="button" class="print"><i class="icon icon-printer" aria-hidden="true"></i><span class="fr">Imprimer / PDF</span><span class="en">Print / PDF</span></button>
@@ -30,6 +36,7 @@
       <div class="index-links">
         <div>
           <a href="#introduction"><span class="fr">Accueil</span><span class="en">Home</span></a>
+          <a href="#tsugi"><span class="fr">TSUGI · Application multimédia</span><span class="en">TSUGI · Media app</span></a>
           <a href="#projects"><span class="fr">Projets</span><span class="en">Work</span></a>
           <a href="#digital_art"><span class="fr">Création numérique</span><span class="en">Digital artwork</span></a>
           <a href="#identities"><span class="fr">Identités visuelles</span><span class="en">Brand identities</span></a>
@@ -47,7 +54,7 @@
         </div>
       </div>
     </div>
-    <div id="settings" class="panel" role="group" aria-label="Affichage" data-en="Display" hidden>
+    <div id="settings" class="panel" role="group" aria-label="Affichage" data-en="Display" data-optic="clear" hidden>
       <fieldset>
         <legend><span class="fr">Langue</span><span class="en">Language</span></legend>
         <button type="button" data-lang="fr" aria-pressed="true" lang="fr"><i class="icon icon-check" aria-hidden="true"></i>FR</button>
@@ -75,12 +82,44 @@
       </h1>
       <p class="intro-text"><span class="fr">William Gaugirard, graphiste à Liège. Disponible pour de nouvelles opportunités.</span><span class="en">William Gaugirard, graphic designer in Liège. Available for new opportunities.</span></p>
       <p class="resume roles"><span class="fr">Graphiste · Spécialiste créatif · Community Manager</span><span class="en">Graphic Designer · Creative Specialist · Community Manager</span></p>
-      <a href="#projects" class="button secondary"><span class="fr">Voir mes projets</span><span class="en">View my work</span><i class="icon icon-arrow-down out" aria-hidden="true"></i></a>
+      <div class="intro-actions portfolio">
+        <a href="#projects" class="button secondary" data-optic="clear"><span class="fr">Voir mes projets</span><span class="en">View my work</span><i class="icon icon-arrow-down out" aria-hidden="true"></i></a>
+        <a href="#tsugi" class="button app-jump" data-optic="tinted">
+          <img src="assets/images/tsugi/logo.png" width="1080" height="1080" alt="">
+          <span class="fr"><span class="wide">Mon app </span>TSUGI</span><span class="en"><span class="wide">My app </span>TSUGI</span>
+          <i class="icon icon-arrow-down out" aria-hidden="true"></i>
+        </a>
+      </div>
     </header>
+
+    <section id="tsugi" class="portfolio" tabindex="-1" aria-labelledby="tsugi-title">
+      <div class="app-art" aria-hidden="true"><img src="assets/images/tsugi/home.jpg" width="2560" height="1405" alt=""></div>
+      <div class="app-copy" data-reveal="slide">
+        <p class="label"><span class="fr">Application Windows · Open source</span><span class="en">Windows app · Open source</span></p>
+        <h2 id="tsugi-title">Tsugi<span>.</span></h2>
+        <p><span class="fr">J’ai créé TSUGI pour passer d’un film à un album, puis à un manga sans changer d’application. On peut y connecter ses propres sources, lire des romans et gérer ses téléchargements.</span><span class="en">I built TSUGI to go from a film to an album to a manga without switching apps. You can connect your own sources, read novels and manage your downloads.</span></p>
+        <div class="app-links label">
+          <a href="https://g1nyu.github.io/TSUGI/" data-optic="clear" aria-label="Découvrir TSUGI" data-en="Explore TSUGI"><span class="fr">Découvrir</span><span class="en">Explore</span><i class="icon icon-arrow-up-right out" aria-hidden="true"></i></a>
+          <a href="https://github.com/G1NYU/TSUGI/releases/latest" data-optic="clear" aria-label="Télécharger TSUGI pour Windows x64" data-en="Download TSUGI for Windows x64"><span class="fr">Télécharger</span><span class="en">Download</span><i class="icon icon-arrow-down" aria-hidden="true"></i></a>
+          <a href="https://github.com/G1NYU/TSUGI" aria-label="Code de TSUGI sur GitHub" data-en="TSUGI source on GitHub"><i class="icon icon-github" aria-hidden="true"></i><span>GitHub</span></a>
+        </div>
+      </div>
+      <div id="tsugi-gallery" data-glass-root data-reveal="media">
+        <div class="screen-picker label" aria-label="Captures de TSUGI" data-en="TSUGI screenshots" role="group">
+          <a href="assets/images/tsugi/movies.jpg" data-alt-fr="Films et séries dans TSUGI, avec les titres à reprendre et les services épinglés." data-alt-en="TSUGI Movies &amp; TV with the continue watching shelf and pinned services."><span class="fr">Films</span><span class="en">Movies</span></a>
+          <a href="assets/images/tsugi/home.jpg" data-alt-fr="Accueil de TSUGI avec la piste en cours, la file d’attente et les quatre espaces multimédias." data-alt-en="TSUGI Home with the current track, queue and four media hubs."><span class="fr">Accueil</span><span class="en">Home</span></a>
+          <a href="assets/images/tsugi/music.jpg" data-alt-fr="Découverte musicale dans TSUGI, avec les collections, les morceaux et le lecteur flottant." data-alt-en="Music discovery in TSUGI with featured collections, tracks and a floating player."><span class="fr">Musique</span><span class="en">Music</span></a>
+          <a href="assets/images/tsugi/reader.png" data-alt-fr="Lecteur de romans de TSUGI avec sommaire, texte et réglages typographiques." data-alt-en="TSUGI novel reader with the chapter list, text and type settings."><span class="fr">Lecture</span><span class="en">Reader</span></a>
+        </div>
+        <a class="app-screen" href="assets/images/tsugi/movies.jpg">
+          <img src="assets/images/tsugi/movies.jpg" width="2560" height="1405" alt="Films et séries dans TSUGI" data-en="TSUGI Movies &amp; TV">
+        </a>
+      </div>
+    </section>
 
     <section id="projects" class="portfolio" tabindex="-1" aria-labelledby="projects-title">
       <div class="project-grid">
-        <h2 id="projects-title"><span class="fr">projets <br>choisis</span><span class="en">selected <br>work</span></h2>
+        <h2 id="projects-title" data-optic="clear"><span class="fr">projets <br>choisis</span><span class="en">selected <br>work</span></h2>
         <a href="#digital_art" aria-label="Création numérique" data-en="Digital artwork">
           <div class="detail" data-reveal="media">
             <img src="assets/images/portfolio/digital_bold_and_brave.jpg" width="1920" height="1080" alt="">
@@ -461,7 +500,7 @@
         <a href="mailto:willgaugirard@gmail.com" class="email">willgaugirard@gmail.com</a>
         <a href="tel:+32483890270" class="phone">+32 483 890 270</a>
         <span class="place"><span class="fr">Liège, Belgique</span><span class="en">Liège, Belgium</span></span>
-        <a href="mailto:willgaugirard@gmail.com" class="button primary"><span class="fr">Me contacter</span><span class="en">Get in touch</span><i class="icon icon-arrow-up-right out" aria-hidden="true"></i></a>
+        <a href="mailto:willgaugirard@gmail.com" class="button primary" data-optic="tinted"><span class="fr">Me contacter</span><span class="en">Get in touch</span><i class="icon icon-arrow-up-right out" aria-hidden="true"></i></a>
         <div class="social">
           <a href="https://github.com/G1NYU" target="_blank" rel="noopener"><i class="icon icon-github" aria-hidden="true"></i>github.com/G1NYU</a>
           <a href="https://www.instagram.com/icecoldwill" target="_blank" rel="noopener"><i class="icon icon-instagram" aria-hidden="true"></i><span class="handle">@icecoldwill</span><span class="resume">instagram.com/icecoldwill</span></a>
