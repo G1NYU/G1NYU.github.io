@@ -181,30 +181,26 @@
   @container (width < 34rem) {
     .screen-picker { gap: var(--space-8); }
     .screen-tabs { flex: 1; }
-    .screen-tabs [role="radio"] { flex: 1; padding-inline: var(--space-8); font-size: var(--text-small); }
+    .screen-tabs [role="radio"] { flex: auto; padding-inline: var(--space-8); font-size: var(--text-small); }
     #tsugi-gallery button.enlarge { padding: 0; gap: 0; }
     .enlarge-label { display: none; }
   }
-  @container (width < 22rem) {
-    .screen-tabs [role="radio"] { padding-inline: var(--space-4); }
+  @container (width < 21rem) {
+    .screen-picker { flex-wrap: wrap; }
+    .screen-picker .screen-tabs { flex-basis: 100%; gap: 0; }
     .screen-picker > a { font-size: var(--text-small); }
-  }
-  @container (width < 20.25rem) {
-    .screen-picker .screen-tabs { gap: 0; }
-    .screen-tabs [role="radio"] { padding-inline: 2px; }
+    #tsugi-gallery button.enlarge { padding-inline: var(--space-16); gap: var(--space-8); }
+    .enlarge-label { display: inline-flex; }
   }
   @container (width < 17.5rem) {
-    .screen-picker { flex-wrap: wrap; }
-    .screen-picker .screen-tabs { flex-basis: 100%; flex-wrap: wrap; border-radius: var(--space-24); }
+    .screen-picker .screen-tabs { flex-wrap: wrap; border-radius: var(--space-24); }
     .screen-tabs [role="radio"], .screen-picker > a {
-      flex: 1 0 46%;
+      flex: 1 1 max(46%, 5rem);
       white-space: normal;
       overflow-wrap: anywhere;
       height: auto;
       min-height: 44px;
     }
-    #tsugi-gallery button.enlarge { padding-inline: var(--space-16); gap: var(--space-8); }
-    .enlarge-label { display: inline-flex; }
   }
   @media (width < 20rem) {
     #tsugi-title { font-size: var(--text-h3); }
