@@ -630,6 +630,10 @@ address { font-style: normal; }
     /* Skills and qualifications */
     #skills_tools { align-items: start; padding-block: var(--space-section) var(--space-64); }
     #skills_tools figure { grid-column: 1 / span 5; width: 96%; }
+    /* Keep the artwork in view alongside the expanded skills, on roomy screens only. */
+    @media (width >= 75rem) and (height >= 52rem) {
+      #skills_tools figure { position: sticky; top: calc(var(--bar-height) + var(--space-16)); }
+    }
     #skills_tools figcaption { display: flex; gap: var(--space-12); align-items: baseline; flex-wrap: wrap; }
     #skills_tools figcaption strong { font-size: var(--text-h3); }
     .capabilities { grid-column: 7 / -1; padding: var(--space-48) 0 0 8%; }
@@ -801,29 +805,28 @@ address { font-style: normal; }
   a .out { transform: none !important; }
 }
 
-@page { size: A4; margin: 14mm; }
+@page { size: A4; margin: 12mm; }
 @media print {
   :root[data-theme] { color-scheme: light; background: var(--color-print-paper); }
-  body { color: var(--color-print-ink); background: var(--color-print-paper); font-size: var(--text-small); line-height: 1.35; }
+  body { color: var(--color-print-ink); background: var(--color-print-paper); font-size: 10pt; line-height: 1.28; }
   .mast, .skip { display: none; }
   main { max-width: none; padding: 0; }
-  main section { padding-top: var(--space-16); }
-  :root main h1 { font-size: var(--text-h2); line-height: 1.06; }
+  main section { padding-top: var(--space-12); }
+  :root main h1 { font-size: 23pt; line-height: 1.06; }
   :root main :is(h2, h3, strong, .date, a, .social, p) {
     font: inherit;
     letter-spacing: normal;
     color: inherit;
     max-width: none;
   }
-  :root[data-theme] main h2 { font-size: var(--text-h3); margin-bottom: var(--space-8); }
+  :root[data-theme] main h2 { font-size: 15pt; margin-bottom: var(--space-4); }
   :root main :is(h2, h3, strong, .roles) { font-weight: 700; }
   h2 br { display: none; }
   :root main address a { min-height: 0; text-decoration: none; }
-  #contact { padding-top: var(--space-8); }
+  #contact { padding-top: var(--space-4); }
   .story, .jobs, .skills, .records, .qualifications { display: block; margin-top: 0; }
-  .skill + .skill, .records li, .story p + p { margin-top: var(--space-8); }
-  .job { margin-top: var(--space-16); }
-  .facts, #certifications { margin-top: var(--space-12); }
+  .skill + .skill, .records li, .story p + p { margin-top: var(--space-4); }
+  .job, .facts, #certifications { margin-top: var(--space-8); }
   .job, .skill, .records li, .facts, address { break-inside: avoid; }
   .job summary { display: block; min-height: 0; }
   .job summary > :not(:last-child) { margin-right: var(--space-8); }

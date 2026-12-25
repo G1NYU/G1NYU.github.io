@@ -10,7 +10,7 @@ const description = document.querySelector('meta[name=description]')
 const french = { title: document.title, description: description.content }
 const english = {
   title: 'William Gaugirard | Portfolio and CV',
-  description: 'Explore TSUGI, brand identities and posters by William Gaugirard, a graphic designer based in Liège. Read his CV and get in touch about your project.'
+  description: 'Explore TSUGI, digital product design and visual work by William Gaugirard, a graphic designer based in Liège. Read his CV and get in touch about your project.'
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const designer = () => root.dataset.view === 'designer'
